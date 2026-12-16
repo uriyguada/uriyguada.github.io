@@ -13,17 +13,25 @@ import { montarCartelera } from './componentes/cartelera.js';
 import { montarContacto } from './componentes/contacto.js';
 import { montarTierlist } from './componentes/tierlist.js';
 import { montarVisor } from './componentes/visor.js';
-import { montarAbout } from './componentes/about.js';
+// El about está cerrado por ahora. Para reabrirlo: descomentar esta línea y montarAbout(), y sacar el bloque "about cerrado".
+// import { montarAbout } from './componentes/about.js';
 import { prepararSonido, sonar } from './lib/sonido.js';
 
 const visor = montarVisor();
-montarAbout();
+// montarAbout();
+
+// about cerrado: la barra y el botón se ven, pero no abren nada
+document.querySelector('.barra [data-abrir-about]').removeAttribute('href');
 
 montarHero(document.getElementById('hero'));
 montarCartelera(document.getElementById('cartelera'), {
   alAbrir: (slug) => visor.abrir(slug),
 });
 montarContacto(document.getElementById('entrada'));
+document.querySelectorAll('[data-abrir-about]').forEach((el) => {
+  el.setAttribute('aria-disabled', 'true');
+  el.style.cssText = 'cursor:default;pointer-events:none';
+});
 montarTierlist(document.getElementById('tierlist'));
 prepararSonido();
 
