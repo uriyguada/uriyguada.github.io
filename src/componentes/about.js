@@ -1,8 +1,11 @@
 // About: una ventana que sube desde abajo con los dos perfiles, cada uno con su tira de negativo.
 // Se abre desde la barra de arriba y desde el botón de abajo del contacto; vive en #/about.
 import gsap from 'gsap';
-import { about } from '../data/about.js';
+// Por ahora la ventana abre vacía a propósito. Para que vuelvan los perfiles, usar esta línea en lugar de la lista vacía:
+// import { about } from '../data/about.js';
 import { sonar } from '../lib/sonido.js';
+
+const about = [];
 
 const FOTOGRAMAS = ['12A', '14', '16A', '18', '20A'];
 
